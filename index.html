@@ -23,27 +23,38 @@
       text-align: center;
       pointer-events: none;
       padding: 24px;
+      max-width: 920px;
     }
 
     .title {
-      font-size: clamp(64px, 14vw, 150px);
+      font-size: clamp(56px, 12vw, 132px);
       font-weight: 800;
       color: #ffffff;
-      letter-spacing: 3px;
+      letter-spacing: 2px;
       text-shadow:
         0 0 18px rgba(255, 77, 125, 0.95),
         0 0 48px rgba(255, 55, 110, 0.7),
         0 0 100px rgba(255, 25, 90, 0.45);
-      opacity: 0;
-      animation: fadeIn 1.2s ease-out forwards, glowPulse 2.6s ease-in-out 1.2s infinite;
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
     .subtitle {
-      margin-top: 12px;
-      font-size: clamp(18px, 3vw, 28px);
-      color: rgba(255, 215, 226, 0.9);
+      margin-top: 14px;
+      font-size: clamp(18px, 3vw, 30px);
+      color: rgba(255, 220, 230, 0.94);
+      line-height: 1.45;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .note {
+      margin-top: 18px;
+      font-size: clamp(14px, 2vw, 19px);
+      color: rgba(255, 185, 205, 0.75);
+    }
+
+    .fade-out {
       opacity: 0;
-      animation: fadeIn 1.5s ease-out 0.6s forwards;
+      transform: translateY(-10px) scale(0.97);
     }
 
     .heart {
@@ -67,25 +78,43 @@
         opacity: 0;
       }
     }
-
-    @keyframes fadeIn {
-      0% { opacity: 0; transform: translateY(20px) scale(0.9); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    @keyframes glowPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.04); }
-    }
   </style>
 </head>
 <body>
   <div class="message-box">
-    <div class="title">Прости</div>
-    <div class="subtitle">Я правда сожалею ❤️</div>
+    <div class="title" id="title">Прости</div>
+    <div class="subtitle" id="subtitle">Я правда сожалею ❤️</div>
+    <div class="note" id="note">1 / 5</div>
   </div>
 
   <script>
+    const messages = [
+      { title: "Прости", subtitle: "Я правда сожалею ❤️" },
+      { title: "Прости меня", subtitle: "Я не хотел тебя обидеть" },
+      { title: "Пожалуйста", subtitle: "Мне очень важно твоё тепло" },
+      { title: "Не злись", subtitle: "Я всё понял и исправлюсь" },
+      { title: "С любовью", subtitle: "Ты мне правда дорога ❤️" }
+    ];
+
+    const titleEl = document.getElementById("title");
+    const subtitleEl = document.getElementById("subtitle");
+    const noteEl = document.getElementById("note");
+    let index = 0;
+
+    setInterval(() => {
+      titleEl.classList.add("fade-out");
+      subtitleEl.classList.add("fade-out");
+
+      setTimeout(() => {
+        index = (index + 1) % messages.length;
+        titleEl.textContent = messages[index].title;
+        subtitleEl.textContent = messages[index].subtitle;
+        noteEl.textContent = `${index + 1} / ${messages.length}`;
+        titleEl.classList.remove("fade-out");
+        subtitleEl.classList.remove("fade-out");
+      }, 420);
+    }, 3400);
+
     const hearts = ["❤️", "💖", "💕", "💗", "💘", "🌹"];
 
     function createHeart() {
